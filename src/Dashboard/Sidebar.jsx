@@ -1,7 +1,7 @@
 import React from 'react';
 import { Home, Users, Calendar, BarChart2, Package, Settings, Shield, LogOut, FileText } from 'lucide-react';
 
-export default function Sidebar({ onLogout }) {
+export default function Sidebar({ onLogout, onPasteJD }) { // <-- Make sure onPasteJD is here!
   return (
     <aside className="w-64 bg-white dark:bg-[#111827] border-r border-slate-200 dark:border-slate-800 flex flex-col transition-colors duration-500 h-screen sticky top-0">
       <div className="p-6">
@@ -10,7 +10,11 @@ export default function Sidebar({ onLogout }) {
           <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-white">HireHand AI</span>
         </div>
         
-        <button className="w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-purple-500/20 mb-8">
+        {/* Make sure onClick={onPasteJD} is on this button! */}
+        <button 
+          onClick={onPasteJD} 
+          className="w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-purple-500/20 mb-8"
+        >
           <FileText className="w-4 h-4" /> ✧ Paste Job Description
         </button>
 

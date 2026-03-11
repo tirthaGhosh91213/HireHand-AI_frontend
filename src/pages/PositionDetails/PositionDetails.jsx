@@ -4,6 +4,7 @@ import {
   BrainCircuit, Video, Package, ShieldCheck, FileSearch, 
   Settings, Target, AlertTriangle, Activity, Search, Sun, Moon, Bell 
 } from 'lucide-react';
+import JDTab from './JDTab'; // <-- 1. IMPORT THE NEW COMPONENT
 
 export default function PositionDetails({ position, onBack, isDarkMode, toggleTheme }) {
   const [activeTab, setActiveTab] = useState('Overview');
@@ -23,7 +24,7 @@ export default function PositionDetails({ position, onBack, isDarkMode, toggleTh
   return (
     <div className="flex-1 overflow-y-auto bg-[#f8f9fc] dark:bg-[#0a0f1c] animate-fade-in">
       
-      {/* Top Header (Kept consistent with dashboard) */}
+      {/* Top Header */}
       <header className="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between sticky top-0 z-20 transition-colors duration-500">
         <h1 className="text-xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
         <div className="flex items-center gap-6">
@@ -94,90 +95,89 @@ export default function PositionDetails({ position, onBack, isDarkMode, toggleTh
           ))}
         </div>
 
-        {/* Content Area for 'Overview' Tab */}
-        {activeTab === 'Overview' && (
-          <div className="space-y-6 animate-fade-in">
-            
-            {/* 4 Stat Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
-                  <Users className="w-4 h-4 text-blue-500" /> Total Candidates
+        {/* --- ROUTING CONTENT AREA --- */}
+        <div className="mt-6">
+          
+          {/* Overview Tab Content */}
+          {activeTab === 'Overview' && (
+            <div className="space-y-6 animate-fade-in">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
+                    <Users className="w-4 h-4 text-blue-500" /> Total Candidates
+                  </div>
+                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white">{position.candidates}</h3>
                 </div>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white">{position.candidates}</h3>
-              </div>
-              
-              <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
-                  <Target className="w-4 h-4 text-emerald-500" /> Avg Composite Score
-                </div>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white">0.0</h3>
-              </div>
-              
-              <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
-                  <Activity className="w-4 h-4 text-emerald-500" /> SLA Status
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">On Track</h3>
-              </div>
-              
-              <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
-                  <AlertTriangle className="w-4 h-4 text-yellow-500" /> Risk Flags
-                </div>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white">{position.flagType !== 'none' ? 1 : 0}</h3>
-              </div>
-            </div>
-
-            {/* Pipeline Funnel */}
-            <div className="bg-white dark:bg-[#111827] p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-8">Pipeline Funnel</h3>
-              
-              <div className="space-y-6">
                 
-                {/* Sourced */}
-                <div className="flex items-center gap-6">
-                  <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Sourced</span>
-                  <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
-                    {/* Visual styling to match your screenshot - filled heavily */}
-                    <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '100%' }}></div>
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.candidates}</span>
+                <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
+                    <Target className="w-4 h-4 text-emerald-500" /> Avg Composite Score
                   </div>
+                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white">0.0</h3>
                 </div>
-
-                {/* Psychometrics */}
-                <div className="flex items-center gap-6">
-                  <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Psychometrics</span>
-                  <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
-                    <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '70%' }}></div>
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.candidates > 0 ? Math.floor(position.candidates * 0.7) : 0}</span>
+                
+                <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
+                    <Activity className="w-4 h-4 text-emerald-500" /> SLA Status
                   </div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">On Track</h3>
                 </div>
-
-                {/* Interview */}
-                <div className="flex items-center gap-6">
-                  <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Interview</span>
-                  <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
-                    <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '45%' }}></div>
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.short}</span>
+                
+                <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">
+                    <AlertTriangle className="w-4 h-4 text-yellow-500" /> Risk Flags
                   </div>
+                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white">{position.flagType !== 'none' ? 1 : 0}</h3>
                 </div>
+              </div>
 
-                {/* Offer */}
-                <div className="flex items-center gap-6">
-                  <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Offer</span>
-                  <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
-                    <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '20%' }}></div>
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">0</span>
+              <div className="bg-white dark:bg-[#111827] p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                <h3 className="font-bold text-slate-900 dark:text-white mb-8">Pipeline Funnel</h3>
+                <div className="space-y-6">
+                  
+                  <div className="flex items-center gap-6">
+                    <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Sourced</span>
+                    <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
+                      <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '100%' }}></div>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.candidates}</span>
+                    </div>
                   </div>
-                </div>
 
+                  <div className="flex items-center gap-6">
+                    <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Psychometrics</span>
+                    <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
+                      <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '70%' }}></div>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.candidates > 0 ? Math.floor(position.candidates * 0.7) : 0}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-6">
+                    <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Interview</span>
+                    <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
+                      <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '45%' }}></div>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">{position.short}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-6">
+                    <span className="w-32 text-sm font-medium text-slate-500 dark:text-slate-400">Offer</span>
+                    <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
+                      <div className="absolute top-0 left-0 h-full bg-purple-600 rounded-full" style={{ width: '20%' }}></div>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white font-bold text-sm z-10">0</span>
+                    </div>
+                  </div>
+
+                </div>
               </div>
             </div>
+          )}
 
-          </div>
-        )}
+          {/* 2. THE NEW JD TAB RENDERS HERE */}
+          {activeTab === 'JD' && (
+            <JDTab />
+          )}
 
+        </div>
       </div>
     </div>
   );

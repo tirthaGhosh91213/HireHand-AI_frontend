@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import Sidebar from './Sidebar';
 import Positions from './Positions';
-import PositionDetails from '../pages/PositionDetails/PositionDetails.jsx';
+import PositionDetails from '../pages/PositionDetails/PositionDetails.jsx'; // Your custom path
 import CreatePositionModal from './CreatePositionModal';
 import PositionCreatedModal from './PositionCreatedModal';
+import PasteJDModal from './PasteJDModal'; // <-- 1. IMPORT ADDED
 import { initialPositions } from '../constants/mockData.jsx';
 
 export default function Dashboard({ onLogout, isDarkMode, toggleTheme }) {
@@ -11,7 +12,7 @@ export default function Dashboard({ onLogout, isDarkMode, toggleTheme }) {
   const [positions, setPositions] = useState(initialPositions);
   const [newestReqId, setNewestReqId] = useState("");
   
-  // NEW: State to track if we are viewing a specific position's details
+  // State to track if we are viewing a specific position's details
   const [selectedPosition, setSelectedPosition] = useState(null);
 
   const handleAddPosition = (newPosition) => {
@@ -20,14 +21,19 @@ export default function Dashboard({ onLogout, isDarkMode, toggleTheme }) {
     setActiveModal('success');
   };
 
-  // NEW: Function to delete a position
+  // Function to delete a position
   const handleDeletePosition = (idToDelete) => {
     setPositions(positions.filter(pos => pos.id !== idToDelete));
   };
 
   return (
     <div className="flex h-screen bg-[#f8f9fc] dark:bg-[#0a0f1c] font-sans animate-fade-in relative">
-      <Sidebar onLogout={onLogout} />
+      
+      {/* 2. ADDED onPasteJD PROP HERE */}
+      <Sidebar 
+        onLogout={onLogout} 
+        onPasteJD={() => setActiveModal('pasteJD')} 
+      />
 
       {/* Conditional Rendering: Show Details if one is selected, otherwise show the List */}
       {selectedPosition ? (
@@ -43,10 +49,12 @@ export default function Dashboard({ onLogout, isDarkMode, toggleTheme }) {
           toggleTheme={toggleTheme} 
           onOpenCreateModal={() => setActiveModal('create')}
           positionsData={positions}
-          onDeletePosition={handleDeletePosition}     // Pass down delete
-          onViewDetails={setSelectedPosition}         // Pass down view details
+          onDeletePosition={handleDeletePosition}     
+          onViewDetails={setSelectedPosition}         
         />
       )}
+
+      {/* --- MODALS --- */}
 
       {activeModal === 'create' && (
         <CreatePositionModal 
@@ -58,6 +66,13 @@ export default function Dashboard({ onLogout, isDarkMode, toggleTheme }) {
       {activeModal === 'success' && (
         <PositionCreatedModal 
           reqId={newestReqId}
+          onClose={() => setActiveModal(null)} 
+        />
+      )}
+
+      {/* 3. ADDED PASTE JD MODAL HERE */}
+      {activeModal === 'pasteJD' && (
+        <PasteJDModal 
           onClose={() => setActiveModal(null)} 
         />
       )}
